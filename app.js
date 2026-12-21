@@ -13,10 +13,10 @@ const pictures = {
   lampara: ["assets/lampara.webp", "Lámpara gris de escritorio"],
 };
 const modules = {
-  Ventas: "Acá se registraría lo vendido en el local y el medio de pago.",
-  Caja: "Acá se consultarían los cobros, los movimientos y el cierre del día.",
-  Facturación: "Una factura es el comprobante fiscal de una venta. Incluye datos del negocio, la fecha, lo vendido y el total. La versión operativa requiere definir cómo factura el local.",
-  Reportes: "Acá se podrían ver las ventas y el margen por producto o por período.",
+  Ventas: "Registro e historial de ventas del local.",
+  Caja: "Cobros, movimientos de caja y cierre del día.",
+  Facturación: "Emisión y consulta de facturas vinculadas a las ventas.",
+  Reportes: "Ventas, costos y márgenes por período.",
 };
 let filter = "Todo";
 let editingId = null;
@@ -80,7 +80,7 @@ function renderShop(products) {
     first.append(details, node("strong", price.format(product.price)));
     const contact = action("Consultar por WhatsApp ↗", "button contact", () => {
       const question = product.stock ? "¿Me pasan más información?" : "¿Me avisan cuando vuelva a ingresar?";
-      showNotice("Consulta por WhatsApp", "Vista previa del mensaje. En la tienda real, este botón abriría el WhatsApp del local.", "Hola, Sol y Deco. Vi " + product.name + " (" + product.variant + ") en el catálogo. " + question);
+      showNotice("Consulta por WhatsApp", "Mensaje de muestra.", "Hola, Sol y Deco. Vi " + product.name + " (" + product.variant + ") en el catálogo. " + question);
     });
     body.append(first, contact);
     card.append(media, body);
@@ -171,7 +171,7 @@ $("#new-product").addEventListener("click", () => openEditor());
 for (const button of document.querySelectorAll("[data-module]")) {
   button.addEventListener("click", () => {
     const name = button.dataset.module;
-    const sample = name === "Facturación" ? "Ejemplo didáctico · Sillón Alba rosa × 1 · Total $490.000 · SIN VALIDEZ FISCAL" : "";
+    const sample = name === "Facturación" ? "Sillón Alba rosa × 1 · Total $490.000 · SIN VALIDEZ FISCAL" : "";
     showNotice(name + " · Módulo bloqueado", modules[name], sample);
   });
 }
