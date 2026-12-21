@@ -13,7 +13,6 @@ const pictures = {
   lampara: ["assets/lampara.webp", "Lámpara gris de escritorio"],
 };
 const modules = {
-  Ventas: "Registro e historial de ventas del local.",
   Caja: "Cobros, movimientos de caja y cierre del día.",
   Facturación: "Emisión y consulta de facturas vinculadas a las ventas.",
   Reportes: "Ventas, costos y márgenes por período.",
@@ -126,24 +125,31 @@ function openEditor(product) {
 }
 
 function render() {
-  const products = inventory.read();
+  const { products, sales } = inventory.snapshot();
   renderShop(products);
   renderPanel(products);
+  renderSales(products, sales);
 }
 
 function route() {
-  const panel = location.hash === "#pos";
+  const salesView = location.hash === "#ventas";
+  const panel = salesView || location.hash === "#pos";
   pos.hidden = !panel;
   shop.hidden = panel;
-  for (const link of document.querySelectorAll(".switch a")) {
-    if (link.hash === (panel ? "#pos" : "#tienda")) link.setAttribute("aria-current", "page");
+  $("#inventory-view").hidden = salesView;
+  $("#sales-view").hidden = !salesView;
+  for (const link of document.querySelectorAll(".switch a, .tools a")) {
+    const current = link.closest(".tools")
+      ? panel && link.hash === location.hash
+      : link.hash === (panel ? "#pos" : "#tienda");
+    if (current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   if (location.hash === "#catalogo") $("#catalogo").scrollIntoView();
   else window.scrollTo(0, 0);
 }
 
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
   const values = new FormData(form);
   const name = values.get("name").trim();
@@ -153,11 +159,16 @@ form.addEventListener("submit", event => {
     return;
   }
   const category = values.get("category");
+  const submit = event.submitter || form.querySelector('[type="submit"]');
+  if (submit.disabled) return;
+  submit.disabled = true;
   try {
-    inventory.save({ id: editingId, name, variant, category, price: Number(values.get("price")), stock: Number(values.get("stock")) });
+    await inventory.save({ id: editingId, name, variant, category, price: Number(values.get("price")), stock: Number(values.get("stock")) });
   } catch {
     $("#form-error").textContent = "No se pudo guardar. Verificá si el navegador permite guardar datos locales.";
     return;
+  } finally {
+    submit.disabled = false;
   }
   filter = "Todo";
   editor.close();
@@ -171,8 +182,8 @@ $("#new-product").addEventListener("click", () => openEditor());
 for (const button of document.querySelectorAll("[data-module]")) {
   button.addEventListener("click", () => {
     const name = button.dataset.module;
-    const sample = name === "Facturación" ? "Sillón Alba rosa × 1 · Total $490.000 · SIN VALIDEZ FISCAL" : "";
-    showNotice(name + " · Módulo bloqueado", modules[name], sample);
+    const guidance = name === "Facturación" ? "Podés emitir una factura de muestra desde el historial de Ventas." : "";
+    showNotice(name + " · Módulo bloqueado", modules[name], guidance);
   });
 }
 for (const button of document.querySelectorAll("[data-close]")) {

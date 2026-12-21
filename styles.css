@@ -132,6 +132,22 @@ p, h1, h2, h3, figure { margin: 0; }
 .feedback:empty { display: none; }
 .error { color: #973a38; }
 
+.sale-form { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 15px; }
+.sale-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(75px, 18%); gap: 10px; }
+.sale-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: bold; }
+.history-title { margin: 22px 0 10px; font-size: 1.25rem; }
+.sales-empty, .sale-row { padding: 12px 14px; }
+.sale-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; }
+.sale-row + .sale-row { border-top: 1px solid var(--line); }
+.sale-row > div { overflow-wrap: anywhere; }
+.sale-row .muted { font-size: .82rem; margin-top: 3px; }
+.button:disabled { opacity: .55; cursor: default; }
+.invoice-warning { background: var(--rose); color: #663a3b; border-radius: 8px; padding: 8px 10px; font-weight: bold; }
+#invoice-details { margin-bottom: 6px; }
+#invoice-details > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; padding-block: 7px; border-bottom: 1px solid var(--line); }
+#invoice-details dd { margin: 0; overflow-wrap: anywhere; }
+#invoice-details dt { color: var(--muted); }
+
 dialog { width: min(470px, calc(100% - 32px)); max-height: 88vh; padding: 21px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--paper); }
 dialog::backdrop { background: rgb(24 30 23 / .52); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -181,6 +197,8 @@ input, select { width: 100%; min-height: 42px; color: var(--ink); background: wh
   .edit, .stock-head span:last-child { min-width: 44px; }
   .edit { padding-inline: 5px; font-size: .76rem; }
   .stock-count { padding-inline: 5px; }
+  .sale-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .sale-row .edit { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 360px) {
   .top-inner { gap: 6px; }

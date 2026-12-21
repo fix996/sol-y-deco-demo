@@ -9,6 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="inventory.js" defer></script>
+  <script src="sales.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -44,14 +45,14 @@
       <aside class="sidebar">
         <div class="aside-head"><strong>Sol y Deco POS</strong><span>Modo demo</span></div>
         <nav class="tools" aria-label="Módulos del panel">
-          <a href="#pos" aria-current="page">Inventario</a>
-          <button type="button" data-module="Ventas">Ventas <small>Bloqueado</small></button>
+          <a href="#pos">Inventario</a>
+          <a href="#ventas">Ventas</a>
           <button type="button" data-module="Caja">Caja <small>Bloqueado</small></button>
           <button type="button" data-module="Facturación">Facturación <small>Bloqueado</small></button>
           <button type="button" data-module="Reportes">Reportes <small>Bloqueado</small></button>
         </nav>
       </aside>
-      <section class="workspace" aria-labelledby="pos-title">
+      <section class="workspace" id="inventory-view" aria-labelledby="pos-title">
         <div class="section-head pos-head">
           <div>
             <p class="eyebrow">Punto de venta</p>
@@ -63,6 +64,27 @@
         <div class="metrics" id="metrics"></div>
         <div class="stock-list" id="stock-list"></div>
         <p class="feedback" id="feedback" role="status"></p>
+      </section>
+      <section class="workspace" id="sales-view" aria-labelledby="sales-title" hidden>
+        <div class="section-head pos-head">
+          <div>
+            <p class="eyebrow">Punto de venta</p>
+            <h1 id="sales-title">Ventas</h1>
+          </div>
+        </div>
+        <form id="sale-form" class="sale-form" aria-label="Nueva venta de muestra">
+          <div class="sale-fields">
+            <label>Producto <select name="product" id="sale-product" required></select></label>
+            <label>Cantidad <input name="quantity" id="sale-quantity" type="number" min="1" step="1" value="1" required></label>
+          </div>
+          <div class="sale-total">
+            <output id="sale-total" for="sale-product sale-quantity" aria-live="polite"></output>
+            <button class="button primary" id="register-sale" type="submit">Registrar venta de muestra</button>
+          </div>
+        </form>
+        <p class="feedback" id="sale-feedback" role="status"></p>
+        <h2 class="history-title">Historial de ventas</h2>
+        <div class="stock-list" id="sales-history"></div>
       </section>
     </div>
   </main>
@@ -101,6 +123,15 @@
     <p id="notice-description"></p>
     <div id="notice-example" class="example" hidden></div>
     <button class="button primary full" type="button" data-close>Entendido</button>
+  </dialog>
+  <dialog id="invoice" aria-labelledby="invoice-title">
+    <div class="dialog-head">
+      <h2 id="invoice-title">Factura de muestra</h2>
+      <button class="close" type="button" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="invoice-warning">Sin validez fiscal</p>
+    <dl id="invoice-details"></dl>
+    <button class="button primary full" type="button" data-close>Cerrar factura</button>
   </dialog>
 </body>
 </html>
