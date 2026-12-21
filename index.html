@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Sol y Deco | Tienda y POS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="inventory.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="#tienda" class="wordmark" aria-label="Sol y Deco, tienda">Sol <span>y Deco</span><b aria-hidden="true">.</b></a>
+      <nav class="switch" aria-label="Vistas de la demo">
+        <a href="#tienda">Tienda web</a>
+        <a href="#pos">Panel POS <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="shop">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Muebles y decoración</p>
+        <h1 id="hero-title">Un hogar<br> más <em>tuyo.</em></h1>
+        <p class="intro">Piezas que le dan personalidad a tus espacios.</p>
+        <a class="button primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/sillon.webp" alt="Sillón rosa con almohadones" fetchpriority="high">
+      </figure>
+    </section>
+    <section class="catalog wrap" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Sol y Deco</p>
+          <h2 id="catalog-title">El catálogo</h2>
+        </div>
+        <div class="filters" id="filters" aria-label="Categorías"></div>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+  </main>
+  <main id="pos" hidden>
+    <div class="wrap pos-layout">
+      <aside class="sidebar">
+        <div class="aside-head"><strong>Sol y Deco POS</strong><span>Panel de demostración</span></div>
+        <nav class="tools" aria-label="Módulos del panel">
+          <a href="#pos" aria-current="page">Inventario</a>
+          <button type="button" data-module="Ventas">Ventas <small>Bloqueado</small></button>
+          <button type="button" data-module="Caja">Caja <small>Bloqueado</small></button>
+          <button type="button" data-module="Facturación">Facturación <small>Bloqueado</small></button>
+          <button type="button" data-module="Reportes">Reportes <small>Bloqueado</small></button>
+        </nav>
+      </aside>
+      <section class="workspace" aria-labelledby="pos-title">
+        <div class="section-head pos-head">
+          <div>
+            <p class="eyebrow">Punto de venta</p>
+            <h1 id="pos-title">Inventario</h1>
+            <p class="muted">Cargá productos y actualizá el stock que ve la tienda.</p>
+          </div>
+          <button class="button primary" id="new-product" type="button">+ Nuevo producto</button>
+        </div>
+        <div class="tip"><strong>Probá la conexión con la tienda.</strong> Editá el stock del Sillón Alba rosa, ponelo en 0 y volvé a la tienda para verlo agotado.</div>
+        <div class="metrics" id="metrics"></div>
+        <div class="stock-list" id="stock-list"></div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer wrap">
+    <a href="#tienda" class="wordmark">Sol <span>y Deco</span><b aria-hidden="true">.</b></a>
+    <p>Propuesta no oficial · Productos, precios y stock de ejemplo.</p>
+  </footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="product-form">
+      <div class="dialog-head">
+        <h2 id="editor-title">Nuevo producto</h2>
+        <button class="close" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <label>Nombre <input required autofocus name="name" maxlength="70" placeholder="Ej. Sillón Alba" autocomplete="off"></label>
+      <label>Color o variante <input required name="variant" maxlength="35" placeholder="Ej. Rosa" autocomplete="off"></label>
+      <div class="form-grid">
+        <label>Precio (ARS) <input required type="number" name="price" min="1" max="99999999" step="1" inputmode="numeric"></label>
+        <label>Unidades disponibles <input required type="number" name="stock" min="0" max="9999" step="1" inputmode="numeric"></label>
+      </div>
+      <label>Categoría
+        <select name="category">
+          <option>Muebles</option>
+          <option>Iluminación</option>
+          <option>Decoración</option>
+        </select>
+      </label>
+      <p id="form-error" class="feedback error" role="alert"></p>
+      <button class="button primary full" type="submit">Guardar en catálogo</button>
+    </form>
+  </dialog>
+  <dialog id="notice" aria-labelledby="notice-title">
+    <div class="dialog-head">
+      <h2 id="notice-title"></h2>
+      <button class="close" type="button" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p id="notice-description"></p>
+    <div id="notice-example" class="example" hidden></div>
+    <button class="button primary full" type="button" data-close>Entendido</button>
+  </dialog>
+</body>
+</html>
